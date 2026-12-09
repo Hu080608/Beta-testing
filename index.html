@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="校园墙 —— 分享校园里的每一件小事：表白、二手、求助、失物招领、活动。">
+<title>校园墙 · 分享校园里的每一件小事</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235b5bd6'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff'%3E%E5%A2%99%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="校园墙首页">
+      <span class="brand-mark" aria-hidden="true">墙</span>
+      <span class="brand-text">校园墙<small>Campus Wall</small></span>
+    </a>
+
+    <form class="search-form" id="searchForm" role="search" aria-label="站内搜索">
+      <label class="sr-only" for="search">搜索帖子</label>
+      <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M13.5 13.5 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="search" name="q" type="search" class="search-input"
+             placeholder="搜索帖子、话题或关键词…" autocomplete="off" spellcheck="false">
+      <button type="button" class="search-clear" id="searchClear" aria-label="清空搜索" hidden>×</button>
+    </form>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="openComposerBtn" type="button">＋ 发布</button>
+    </div>
+  </div>
+</header>
+
+<div class="app-shell">
+
+  <aside class="sidebar sidebar-left" aria-label="板块导航">
+    <nav class="side-block">
+      <p class="side-title">板块</p>
+      <ul class="side-nav" id="sideNav">
+        <li><a href="#" class="side-item is-active" data-category="all"><span class="side-emoji">🌐</span>全部<span class="side-count" data-count="all">0</span></a></li>
+        <li><a href="#" class="side-item" data-category="confession"><span class="side-emoji">💌</span>表白墙<span class="side-count" data-count="confession">0</span></a></li>
+        <li><a href="#" class="side-item" data-category="market"><span class="side-emoji">🛒</span>二手集市<span class="side-count" data-count="market">0</span></a></li>
+        <li><a href="#" class="side-item" data-category="help"><span class="side-emoji">🙋</span>求助问答<span class="side-count" data-count="help">0</span></a></li>
+        <li><a href="#" class="side-item" data-category="lost"><span class="side-emoji">🔍</span>失物招领<span class="side-count" data-count="lost">0</span></a></li>
+        <li><a href="#" class="side-item" data-category="rant"><span class="side-emoji">💬</span>校园吐槽<span class="side-count" data-count="rant">0</span></a></li>
+        <li><a href="#" class="side-item" data-category="event"><span class="side-emoji">🎉</span>活动公告<span class="side-count" data-count="event">0</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="side-block side-card">
+      <p class="side-title">校园墙守则</p>
+      <ol class="rule-list">
+        <li>友善发言，不人身攻击</li>
+        <li>不发布他人隐私信息</li>
+        <li>广告与交易请走二手集市</li>
+        <li>违规内容可点击「举报」</li>
+      </ol>
+    </div>
+  </aside>
+
+  <main class="feed" id="feed">
+
+    <section class="card composer" id="composer" aria-labelledby="composerTitle">
+      <div class="composer-head">
+        <div class="avatar avatar-lg" aria-hidden="true">🦉</div>
+        <div class="composer-headtext">
+          <h2 class="composer-title" id="composerTitle">说点什么…</h2>
+          <p class="composer-sub">发布后会立刻出现在「最新」列表里</p>
+        </div>
+      </div>
+
+      <div class="composer-grid">
+        <div class="field">
+          <label class="field-label" for="composerContent">昵称</label>
+          <input class="input" id="composerNickname" type="text" maxlength="16" placeholder="匿名同学" value="匿名同学">
+        </div>
+        <div class="field">
+          <label class="field-label" for="composerCategory">分类</label>
+          <select class="input" id="composerCategory">
+            <option value="confession">💌 表白墙</option>
+            <option value="market">🛒 二手集市</option>
+            <option value="help">🙋 求助问答</option>
+            <option value="lost">🔍 失物招领</option>
+            <option value="rant">💬 校园吐槽</option>
+            <option value="event">🎉 活动公告</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="composerContent">内容</label>
+        <textarea class="input textarea" id="composerContent" rows="3" maxlength="500"
+                  placeholder="分享你在校园里遇到的事…（最多 500 字）"></textarea>
+      </div>
+
+      <div class="composer-toolbar">
+        <button class="tool-btn" type="button" id="stickerBtn" aria-expanded="false" aria-controls="stickerPanel">
+          <span aria-hidden="true">🖼</span> 添加图片
+        </button>
+        <span class="char-count"><span id="charCount">0</span>/500</span>
+        <button class="btn btn-primary" type="button" id="publishBtn">发布</button>
+      </div>
+
+      <div class="sticker-panel" id="stickerPanel" hidden>
+        <p class="sticker-hint">选择一张配图</p>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+
+      <div class="composer-preview" id="composerPreview" hidden>
+        <img id="composerPreviewImg" src="" alt="已选择的配图预览">
+        <button type="button" class="preview-remove" id="previewRemove" aria-label="移除配图">×</button>
+      </div>
+    </section>
+
+    <div class="card feed-toolbar">
+      <div class="tabs" id="sortTabs" role="group" aria-label="排序方式">
+        <button class="tab is-active" type="button" data-sort="latest" aria-pressed="true">最新</button>
+        <button class="tab" type="button" data-sort="hot" aria-pressed="false">热门</button>
+      </div>
+      <span class="result-count" id="resultCount">共 0 条</span>
+    </div>
+
+    <div class="skeleton-list" id="skeleton" hidden>
+      <div class="card skeleton-card">
+        <div class="sk-row"><div class="sk-avatar"></div><div class="sk-col"><div class="sk-line w40"></div><div class="sk-line w20"></div></div></div>
+        <div class="sk-line w100"></div><div class="sk-line w80"></div>
+      </div>
+      <div class="card skeleton-card">
+        <div class="sk-row"><div class="sk-avatar"></div><div class="sk-col"><div class="sk-line w40"></div><div class="sk-line w20"></div></div></div>
+        <div class="sk-line w100"></div><div class="sk-line w60"></div>
+      </div>
+    </div>
+
+    <div class="post-list" id="postList"></div>
+
+    <div class="empty-state card" id="emptyState" hidden>
+      <div class="empty-emoji" aria-hidden="true">🪧</div>
+      <h3 class="empty-title">还没有人来这里发帖</h3>
+      <p class="empty-desc">成为第一个在校园墙上留下足迹的人吧～</p>
+    </div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" hidden>
+      <button class="btn btn-ghost btn-block" type="button" id="loadMoreBtn">加载更多</button>
+      <p class="list-end" id="listEnd" hidden>— 已经到底啦 —</p>
+    </div>
+
+  </main>
+
+  <aside class="sidebar sidebar-right" aria-label="侧边信息">
+    <div class="side-block side-card">
+      <p class="side-title">📢 公告</p>
+      <p class="notice-text">校园墙已开启内测，欢迎体验并反馈问题。请勿发布他人隐私信息，违规内容将被折叠。</p>
+    </div>
+    <div class="side-block side-card">
+      <p class="side-title">🔥 今日热榜</p>
+      <ol class="hot-list" id="hotList"></ol>
+    </div>
+  </aside>
+
+</div>
+
+<footer class="app-footer">
+  <p>校园墙 · 内测版 v0.9.2 &nbsp;|&nbsp; 数据仅保存在你的浏览器本地</p>
+</footer>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="data/seed.js"></script>
+<script src="js/util.js"></script>
+<script src="js/store.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

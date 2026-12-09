@@ -1,0 +1,14 @@
+# ---- 内部资料：公开仓库下请勿提交（评测答案） ----
+/ANSWER_KEY.md
+/评分表.md
+
+# ---- 系统 / 编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- 依赖与临时产物（本项目无依赖，仅作兜底） ----
+node_modules/
+*.log
