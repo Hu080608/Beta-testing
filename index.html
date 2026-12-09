@@ -75,6 +75,7 @@
         </div>
       </div>
 
+      <form class="composer-form" id="composerForm">
       <div class="composer-grid">
         <div class="field">
           <label class="field-label" for="composerNickname">昵称</label>
@@ -100,7 +101,7 @@
       </div>
 
       <div class="composer-toolbar">
-        <button class="tool-btn" type="button" id="stickerBtn" aria-expanded="false" aria-controls="stickerPanel">
+        <button class="tool-btn" id="stickerBtn" aria-expanded="false" aria-controls="stickerPanel">
           <span aria-hidden="true">🖼</span> 添加图片
         </button>
         <span class="char-count"><span id="charCount">0</span>/200</span>
@@ -116,6 +117,7 @@
         <img id="composerPreviewImg" src="" alt="已选择的配图预览">
         <button type="button" class="preview-remove" id="previewRemove" aria-label="移除配图">×</button>
       </div>
+      </form>
     </section>
 
     <div class="card feed-toolbar">

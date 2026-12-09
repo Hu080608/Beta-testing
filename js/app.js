@@ -91,6 +91,7 @@
   }
 
   function handleLike(id) {
+    ui.setLoading(true);
     api.likePost(id).then(function () {
       reloadFeed();
     });
@@ -102,10 +103,6 @@
     } else {
       state.openComments[id] = true;
     }
-    ui.renderPosts(state.view);
-
-    var input = document.querySelector('[data-comments="' + id + '"] .input');
-    if (input) input.focus();
   }
 
   function handleDelete(id) {
