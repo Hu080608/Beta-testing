@@ -65,9 +65,7 @@
         }
 
         if (sort === 'hot') {
-          list.sort(function (a, b) {
-            return (b.likes + b.comments.length * 2) - (a.likes + a.comments.length * 2);
-          });
+          list.sort(function (a, b) { return b.createdAt - a.createdAt; });
         } else {
           list.sort(function (a, b) { return b.createdAt - a.createdAt; });
         }

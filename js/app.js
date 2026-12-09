@@ -103,6 +103,10 @@
     } else {
       state.openComments[id] = true;
     }
+    ui.renderPosts(state.view);
+
+    var input = document.querySelector('[data-comments="' + id + '"] .input');
+    if (input) input.focus();
   }
 
   function handleDelete(id) {
@@ -134,7 +138,6 @@
       createdAt: Date.now()
     }).then(function () {
       if (btn) btn.disabled = false;
-      ui.renderPosts(state.view);
       ui.toast('评论成功', 'success');
     });
   }
