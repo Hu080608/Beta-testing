@@ -6,7 +6,7 @@
 
   var STORAGE_KEY = 'campuswall:posts:v2';
   var memoryFallback = null;
-  var PAGE_SIZE = 6;
+  var PAGE_SIZE = 4;
 
   var state = {
     // 全量数据源（写入 sessionStorage）

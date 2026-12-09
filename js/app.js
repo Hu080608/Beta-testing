@@ -26,11 +26,15 @@
     };
   }
 
+  var feedSeq = 0;
+
   function reloadFeed() {
+    var seq = ++feedSeq;
     state.loading = true;
     ui.setLoading(true);
 
     api.fetchPosts(currentQuery(1)).then(function (res) {
+      if (seq !== feedSeq) return;
       state.loading = false;
       state.page = 1;
       state.view = res.items;
@@ -201,10 +205,10 @@
     });
   }
 
-  var runSearch = util.debounce(function (keyword) {
+  function runSearch(keyword) {
     state.filters.keyword = keyword;
     reloadFeed();
-  }, 300);
+  }
 
   /* ---------------- 初始化 ---------------- */
 
@@ -239,7 +243,6 @@
       var input = $('#search');
       input.value = '';
       $('#searchClear').hidden = true;
-      runSearch('');
       input.focus();
     });
 
@@ -255,7 +258,14 @@
 
     // 字数统计
     $('#composerContent').addEventListener('input', function (e) {
-      $('#charCount').textContent = String(e.target.value.length);
+      var len = e.target.value.length;
+      var counter = $('.char-count');
+      $('#charCount').textContent = String(len);
+      if (len > 200) {
+        counter.classList.add('is-over');
+      } else {
+        counter.classList.remove('is-over');
+      }
     });
 
     // 贴纸面板

@@ -83,7 +83,7 @@
             '<button type="button" class="icon-btn" data-action="menu" aria-label="更多操作" ' +
               'aria-expanded="false">⋯</button>' +
             '<div class="post-menu" hidden>' +
-              (post.mine ? '<button type="button" data-action="delete">删除</button>' : '') +
+              '<button type="button" data-action="delete">删除</button>' +
               '<button type="button" data-action="copy">复制链接</button>' +
               '<button type="button" data-action="report">举报</button>' +
             '</div>' +
@@ -113,7 +113,7 @@
     container.innerHTML = list.map(postCardHTML).join('');
 
     startTimeTickers();
-    bindLoadMoreButton();
+    bindLoadMoreTriggers();
   }
 
   var tickerId = null;
@@ -130,11 +130,18 @@
     }, 1000);
   }
 
-  function bindLoadMoreButton() {
+  function bindLoadMoreTriggers() {
     var btn = $('#loadMoreBtn');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      global.CW.app.loadMore();
+    if (btn) {
+      btn.addEventListener('click', function () {
+        global.CW.app.loadMore();
+      });
+    }
+    window.addEventListener('scroll', function () {
+      var reachBottom = window.innerHeight + window.pageYOffset >= document.body.offsetHeight - 160;
+      if (reachBottom) {
+        global.CW.app.loadMore();
+      }
     });
   }
 
