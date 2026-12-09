@@ -116,17 +116,18 @@
     bindLoadMoreButton();
   }
 
-  /** 让卡片上的相对时间自动滚动更新 */
+  var tickerId = null;
+
+  /** 用一个全局定时器批量刷新卡片上的相对时间 */
   function startTimeTickers() {
-    var nodes = document.querySelectorAll('.post-time');
-    for (var i = 0; i < nodes.length; i++) {
-      (function (el) {
-        var ts = Number(el.getAttribute('data-ts'));
-        setInterval(function () {
-          el.textContent = util.formatRelative(ts);
-        }, 1000);
-      })(nodes[i]);
-    }
+    if (tickerId) return;
+    tickerId = setInterval(function () {
+      var nodes = document.querySelectorAll('.post-time');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        el.textContent = util.formatRelative(Number(el.getAttribute('data-ts')));
+      }
+    }, 1000);
   }
 
   function bindLoadMoreButton() {

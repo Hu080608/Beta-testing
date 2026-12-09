@@ -1,14 +1,15 @@
 /* ==========================================================
-   store.js — 全局状态 + localStorage 持久化
+   store.js — 全局状态 + sessionStorage 持久化（每个标签页独立）
    ========================================================== */
 (function (global) {
   'use strict';
 
-  var STORAGE_KEY = 'campuswall:posts:v1';
+  var STORAGE_KEY = 'campuswall:posts:v2';
+  var memoryFallback = null;
   var PAGE_SIZE = 6;
 
   var state = {
-    // 全量数据源（写入 localStorage）
+    // 全量数据源（写入 sessionStorage）
     posts: [],
     // 当前已加载到列表里的数据（仅内存）
     view: [],
@@ -32,13 +33,33 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
-  function load() {
-    var raw = null;
+  /** sessionStorage：数据只在当前标签页生命周期内保留，新开页面自动是干净数据 */
+  function readRaw() {
     try {
-      raw = global.localStorage.getItem(STORAGE_KEY);
+      return global.sessionStorage.getItem(STORAGE_KEY);
     } catch (e) {
-      raw = null;
+      return memoryFallback;
     }
+  }
+
+  function writeRaw(value) {
+    try {
+      global.sessionStorage.setItem(STORAGE_KEY, value);
+    } catch (e) {
+      memoryFallback = value;
+    }
+  }
+
+  function removeRaw() {
+    try {
+      global.sessionStorage.removeItem(STORAGE_KEY);
+    } catch (e) {
+      memoryFallback = null;
+    }
+  }
+
+  function load() {
+    var raw = readRaw();
 
     if (raw) {
       try {
@@ -57,17 +78,11 @@
   }
 
   function save() {
-    try {
-      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.posts));
-    } catch (e) {
-      /* 配额满等情况静默失败 */
-    }
+    writeRaw(JSON.stringify(state.posts));
   }
 
   function resetAll() {
-    try {
-      global.localStorage.removeItem(STORAGE_KEY);
-    } catch (e) { /* ignore */ }
+    removeRaw();
     state.posts = clone(global.CW_SEED.posts);
     state.view = [];
     state.liked = {};

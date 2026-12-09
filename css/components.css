@@ -281,7 +281,6 @@ select.input { appearance: none; -webkit-appearance: none; cursor: pointer;
   color: var(--muted);
   cursor: pointer;
   transition: background-color .15s ease, color .15s ease;
-  user-select: none;
 }
 .post-actions .action:hover { background: var(--bg-soft); color: var(--text); }
 
