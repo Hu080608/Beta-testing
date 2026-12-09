@@ -73,7 +73,7 @@
           '<div class="post-meta">' +
             '<div class="post-author">' + post.author + '</div>' +
             '<div class="post-sub">' +
-              '<span class="tag tag-' + post.category + '">' + cat.emoji + ' ' + cat.label + '</span>' +
+              '<a class="tag tag-' + post.category + '" href="#">' + cat.emoji + ' ' + cat.label + '</a>' +
               '<time class="post-time" data-ts="' + post.createdAt + '" title="' +
                 util.formatAbsolute(post.createdAt) + '">' + util.formatRelative(post.createdAt) + '</time>' +
               '<span class="post-abs">' + util.formatAbsoluteShort(post.createdAt) + '</span>' +

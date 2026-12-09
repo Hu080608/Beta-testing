@@ -92,7 +92,7 @@
 
   function handleLike(id) {
     api.likePost(id).then(function () {
-      ui.renderPosts(state.view);
+      reloadFeed();
     });
   }
 
@@ -329,9 +329,6 @@
       if (e.key === 'Escape') closeAllMenus();
     });
 
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('.post-more')) closeAllMenus();
-    });
   }
 
   function onListClick(e) {
