@@ -39,7 +39,7 @@
 
       ui.setLoading(false);
       ui.renderPosts(state.view);
-      ui.updateResultCount(res.total);
+      ui.updateResultCount(state.posts.length);
       ui.updateLoadMore(res.hasMore, res.items.length === 0);
 
       var empty = res.items.length === 0;

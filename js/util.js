@@ -46,6 +46,11 @@
     return d.toISOString().slice(0, 16).replace('T', ' ');
   }
 
+  /** 卡片上展示的简短绝对时间（月-日 时:分） */
+  function formatAbsoluteShort(ts) {
+    return formatAbsolute(ts).slice(5);
+  }
+
   function categoryInfo(key) {
     var list = (global.CW_SEED && global.CW_SEED.categories) || [];
     for (var i = 0; i < list.length; i++) {
@@ -67,6 +72,7 @@
     debounce: debounce,
     formatRelative: formatRelative,
     formatAbsolute: formatAbsolute,
+    formatAbsoluteShort: formatAbsoluteShort,
     categoryInfo: categoryInfo,
     pickAvatar: pickAvatar,
     MIN: MIN,

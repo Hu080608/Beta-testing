@@ -76,6 +76,7 @@
               '<span class="tag tag-' + post.category + '">' + cat.emoji + ' ' + cat.label + '</span>' +
               '<time class="post-time" data-ts="' + post.createdAt + '" title="' +
                 util.formatAbsolute(post.createdAt) + '">' + util.formatRelative(post.createdAt) + '</time>' +
+              '<span class="post-abs">' + util.formatAbsoluteShort(post.createdAt) + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="post-more">' +

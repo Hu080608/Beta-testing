@@ -7,25 +7,34 @@
   var store = global.CW.store;
   var util = global.CW.util;
 
-  /** 基础网络耗时，不同查询复杂度会有不同的服务端耗时 */
-  function networkDelay(options) {
-    var base = 260;
-    if (options && options.sort === 'hot') {
-      // 热门排序需要聚合点赞与评论，服务端耗时更长
-      base += 520;
-    }
-    if (options && options.keyword) {
-      base += Math.min(options.keyword.length, 8) * 40;
-    }
-    return base;
-  }
+  /**
+   * 各接口的模拟耗时。
+   * "热门" 需要聚合点赞与评论数，服务端耗时明显更长，这是有意的真实模拟。
+   */
+  var LATENCY = {
+    list: 280,
+    listHotExtra: 1600,
+    keywordPerChar: 40,
+    create: 900,
+    like: 260,
+    comment: 320,
+    remove: 320
+  };
 
-  function respond(options, producer) {
+  function respond(ms, producer) {
     return new Promise(function (resolve) {
       setTimeout(function () {
         resolve(producer());
-      }, networkDelay(options));
+      }, ms);
     });
+  }
+
+  function listDelay(options) {
+    var opts = options || {};
+    var ms = LATENCY.list;
+    if (opts.sort === 'hot') ms += LATENCY.listHotExtra;
+    if (opts.keyword) ms += Math.min(opts.keyword.length, 6) * LATENCY.keywordPerChar;
+    return ms;
   }
 
   function matches(post, keyword) {
@@ -45,7 +54,7 @@
       var page = opts.page || 1;
       var pageSize = opts.pageSize || 6;
 
-      return respond(opts, function () {
+      return respond(listDelay(opts), function () {
         var list = store.state.posts.slice();
 
         if (category !== 'all') {
@@ -77,28 +86,28 @@
 
     /** 发布帖子 */
     createPost: function (payload) {
-      return respond({}, function () {
+      return respond(LATENCY.create, function () {
         return store.addPost(payload);
       });
     },
 
     /** 点赞 / 取消点赞 */
     likePost: function (id) {
-      return respond({}, function () {
+      return respond(LATENCY.like, function () {
         return store.toggleLike(id);
       });
     },
 
     /** 发表评论 */
     addComment: function (id, comment) {
-      return respond({}, function () {
+      return respond(LATENCY.comment, function () {
         return store.addComment(id, comment);
       });
     },
 
     /** 删除帖子 */
     deletePost: function (id) {
-      return respond({}, function () {
+      return respond(LATENCY.remove, function () {
         store.removePost(id);
         return true;
       });

@@ -60,15 +60,19 @@
   color: var(--muted);
 }
 
-/* 搜索框 */
+/* 搜索框：自适应宽度，永不撑破顶栏 */
 .search-form {
   position: relative;
   display: flex;
   align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 520px;
 }
 
 .search-form .search-input {
-  width: 420px;
+  width: 100%;
+  min-width: 0;
   height: 40px;
   padding: 0 40px 0 38px;
   border: 1px solid var(--line-strong);
@@ -110,7 +114,7 @@
 }
 .search-clear:hover { color: var(--text); }
 
-.header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.header-actions { flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: 10px; }
 
 /* ---------------- 主体三栏 ---------------- */
 .app-shell {
@@ -211,27 +215,45 @@
 @media (max-width: 860px) {
   .app-shell {
     grid-template-columns: minmax(0, 1fr);
-    padding: 16px;
-    gap: 16px;
+    padding: 14px;
+    gap: 14px;
   }
+  /* 左侧板块在移动端变成横向滚动的胶囊条 */
   .sidebar-left {
     position: static;
     flex-direction: row;
     overflow-x: auto;
-    padding-bottom: 4px;
+    overflow-y: hidden;
+    padding: 0 0 6px;
+    margin: -2px -14px 0;
+    padding-left: 14px;
+    padding-right: 14px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
   .sidebar-left::-webkit-scrollbar { display: none; }
   .sidebar-left .side-block:first-child { flex: 0 0 auto; }
   .sidebar-left .side-card { display: none; }
+  .side-title { margin-bottom: 6px; padding-left: 2px; }
   .side-nav { flex-direction: row; gap: 8px; }
-  .side-item { white-space: nowrap; background: var(--card); border: 1px solid var(--line); }
+  .side-item {
+    white-space: nowrap;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+  }
   .side-count { margin-left: 4px; }
-  .header-inner { gap: 12px; padding: 0 16px; }
+  .header-inner { gap: 12px; padding: 0 14px; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 560px) {
+  :root { --header-h: 58px; }
   .brand-text { display: none; }
-  .header-inner { gap: 10px; padding: 0 12px; }
-  #openComposerBtn { padding: 0 12px; }
+  .header-inner { gap: 8px; padding: 0 12px; }
+  .search-form { max-width: none; }
+  .search-form .search-input { height: 36px; padding: 0 34px 0 34px; font-size: 13.5px; }
+  .search-icon { left: 11px; width: 15px; height: 15px; }
+  .search-clear { right: 8px; }
+  #openComposerBtn { height: 36px; padding: 0 13px; font-size: 13px; }
+  .app-footer { padding: 20px 14px calc(28px + env(safe-area-inset-bottom)); }
 }
